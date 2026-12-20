@@ -285,7 +285,8 @@ async fn serves_the_interface_and_nothing_outside_it() {
         ("/missing.css", StatusCode::NOT_FOUND, None),
         ("/../secret", StatusCode::BAD_REQUEST, None),
     ] {
-        let response = static_file(State(state.clone()), uri.parse().unwrap()).await;
+        let response =
+            static_file(State(state.clone()), uri.parse().unwrap(), HeaderMap::new()).await;
         assert_eq!(response.status(), status, "{uri}");
         assert_eq!(
             response

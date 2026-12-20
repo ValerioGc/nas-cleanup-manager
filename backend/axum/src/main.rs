@@ -7,7 +7,7 @@ mod store;
 
 use axum::{
     extract::{Path as Param, State},
-    http::{StatusCode, Uri},
+    http::{HeaderMap, StatusCode, Uri},
     response::{IntoResponse, Response},
     routing::{get, post, put},
     Json, Router,
@@ -346,8 +346,8 @@ fn ui_dir_for(
     }
 }
 
-async fn static_file(State(state): State<AppState>, uri: Uri) -> Response {
-    nas_app_core::serve_static(&state.ui_dir, uri.path()).await
+async fn static_file(State(state): State<AppState>, uri: Uri, headers: HeaderMap) -> Response {
+    nas_app_core::serve_static(&state.ui_dir, uri.path(), &headers).await
 }
 
 /// Socket path from `--listen` or from `NAS_APP_SOCKET`.
