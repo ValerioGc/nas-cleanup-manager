@@ -2,6 +2,12 @@
 
 All notable changes to nas-cleanup-manager are documented in this file.
 
+## [0.9.5]
+
+### Changed
+
+- Update devDependencies to latest versions.
+
 ## [0.9.4]
 
 ### Changed
