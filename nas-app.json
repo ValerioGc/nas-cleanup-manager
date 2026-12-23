@@ -3,7 +3,7 @@
   "app": {
     "id": "nas-cleanup-manager",
     "name": "Cleanup Manager",
-    "version": "0.9.5",
+    "version": "0.9.6",
     "icon": "icon.svg",
     "category": "system",
     "system": false
