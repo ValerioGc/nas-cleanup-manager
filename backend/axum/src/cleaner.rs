@@ -1,6 +1,5 @@
-//! Measures and cleans items through the launcher. System items run in its root helper and caches
-//! go through the apps that own them. Only one cleanup runs at a time. Each run is shown as a
-//! launcher task, recorded in the history and optionally followed by a notification.
+//! Measures and cleans items through the launcher, one cleanup at a time. System items run in its
+//! root helper, caches in the apps that own them.
 
 use crate::{
     catalog,
@@ -27,7 +26,6 @@ pub fn now_ms() -> i64 {
         })
 }
 
-/// Progress of the running cleanup.
 #[derive(Debug, Clone, Default, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct Progress {
@@ -108,7 +106,6 @@ impl Cleaner {
         }
     }
 
-    /// Drops the next run of rules that are no longer scheduled.
     pub fn keep_next(&self, ids: &[String]) {
         if let Ok(mut next) = self.next.lock() {
             next.retain(|id, _| ids.contains(id));
@@ -121,7 +118,6 @@ impl Cleaner {
         }
     }
 
-    /// Wakes the scheduler and updates the background declaration.
     pub async fn rules_changed(&self) {
         self.rules_changed.notify_one();
         self.declare_background().await;
@@ -151,7 +147,6 @@ impl Cleaner {
         })
     }
 
-    /// Measures the space an item currently holds.
     async fn measure(&self, item: &str, settings: Settings) -> ItemResult {
         let measured = if let Some((app, id)) = catalog::cache_of(item) {
             catalog::caches(&self.launcher).await.map(|caches| {
@@ -174,7 +169,6 @@ impl Cleaner {
         measured.unwrap_or_else(|error| failed(item, error))
     }
 
-    /// Cleans an item and returns the space freed.
     async fn free(&self, item: &str, settings: Settings) -> ItemResult {
         let freed = if let Some((app, id)) = catalog::cache_of(item) {
             let before = self.measure(item, settings).await;
@@ -204,7 +198,6 @@ impl Cleaner {
         Ok(results)
     }
 
-    /// System disk usage with the cache total and the last cleanup.
     pub async fn overview(&self) -> Result<Value, String> {
         let mut overview = self
             .launcher
@@ -325,7 +318,6 @@ fn failed(item: &str, error: String) -> ItemResult {
     }
 }
 
-/// Parses a launcher result and tags it with the item id.
 fn outcome(item: &str, value: Value) -> Result<ItemResult, String> {
     let mut result: ItemResult =
         serde_json::from_value(value).map_err(|error| error.to_string())?;

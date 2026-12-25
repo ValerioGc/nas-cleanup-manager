@@ -8,10 +8,7 @@ import type { CatalogEntry, ItemResult } from '@/types/cleanup';
 import chevron from '@/assets/icons/chevron.svg?url';
 import warning from '@/assets/icons/warning.svg?url';
 
-/**
- * Grouped item switches. A group switch toggles all its items and shows a partial state when only
- * some of them are selected.
- */
+/** A group switch toggles all its items and shows a partial state when only some are selected. */
 const props = withDefaults(
   defineProps<{
     entries: CatalogEntry[];

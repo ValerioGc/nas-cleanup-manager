@@ -4,7 +4,6 @@ import { formatBytes } from '@valeriogc/nas-base-app';
 
 type Catalog = (typeof messages)['it'];
 
-/** Tree groups in display order. */
 export const GROUPS = ['apt', 'kernel', 'logs', 'temporary', 'nas', 'caches', 'trash'] as const;
 
 function system(t: Catalog, id: string) {

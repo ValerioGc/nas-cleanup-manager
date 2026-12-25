@@ -15,7 +15,6 @@ pub struct Settings {
     pub temporary_days: u16,
     /// Target journal size in MiB.
     pub journal_mb: u32,
-    /// Send a NAS notification when a cleanup ends.
     pub notify: bool,
 }
 
@@ -85,7 +84,6 @@ pub async fn save_selection(pool: &SqlitePool, items: &[String]) -> Result<(), s
         .map(drop)
 }
 
-/// A scheduled cleanup with its schedule and items.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct Rule {
@@ -181,7 +179,6 @@ pub async fn delete_rule(pool: &SqlitePool, id: &str) -> Result<bool, sqlx::Erro
         > 0)
 }
 
-/// Result of an item in a preview or a cleanup.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct ItemResult {
@@ -245,7 +242,6 @@ pub async fn record(
     })
 }
 
-/// Completed cleanups, most recent first.
 pub async fn history(pool: &SqlitePool) -> Result<Vec<Cleanup>, sqlx::Error> {
     let rows: Vec<(i64, i64, Option<String>, i64, String)> =
         sqlx::query_as("SELECT id, at, rule, freed, results FROM history ORDER BY id DESC")

@@ -1,5 +1,4 @@
-//! Rule schedules. Daily, weekly on a weekday, monthly on a day or yearly on a date, always in the
-//! local time of the NAS.
+//! Rule schedules, always in the local time of the NAS.
 
 use serde::{Deserialize, Serialize};
 
@@ -12,9 +11,7 @@ pub enum Frequency {
     Yearly,
 }
 
-/// The time uses the 24 hour format. `weekday` (1 Monday to 7 Sunday) applies to weekly rules,
-/// `day` to monthly and yearly rules and `month` (1 to 12) to yearly rules. A day missing from a
-/// shorter month runs on its last day.
+/// `weekday` goes from 1 for Monday to 7. A day missing from a shorter month runs on its last day.
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct RuleSchedule {

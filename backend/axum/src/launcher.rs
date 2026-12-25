@@ -1,9 +1,6 @@
-//! Client for the launcher API on `NAS_LAUNCHER_SOCKET`. The launcher identifies the app by its
-//! cgroup. The app uses it to measure and clean the system, read and clear caches, declare
-//! background work, report tasks and send notifications.
-//!
-//! Plain HTTP/1.1 over the Unix socket with one request per connection. Without the socket nothing
-//! can be measured or cleaned.
+//! Client for the launcher API on `NAS_LAUNCHER_SOCKET`, with one request per connection. The
+//! launcher identifies the app by its cgroup. Without the socket nothing can be measured or
+//! cleaned.
 
 use serde_json::{json, Value};
 use std::{path::PathBuf, time::Duration};
@@ -115,7 +112,6 @@ impl Launcher {
         .await
     }
 
-    /// Lists the NAS caches.
     pub async fn caches(&self) -> Result<Value, String> {
         self.json("GET", "/api/caches", None, CLEANUP_TIMEOUT).await
     }
@@ -140,7 +136,6 @@ impl Launcher {
         }
     }
 
-    /// Tells the launcher whether the app must keep running in the background.
     pub async fn background(&self, needed: bool) {
         self.send(
             "PUT",
@@ -150,8 +145,7 @@ impl Launcher {
         .await;
     }
 
-    /// Registers a cleanup as a launcher task. It is neither pausable nor cancellable because
-    /// stopping apt halfway would leave it unfinished.
+    /// Neither pausable nor cancellable, because stopping apt halfway would leave it unfinished.
     pub async fn start_task(&self, id: &str, name: &str) {
         let task = json!({
             "id": id,
@@ -164,13 +158,11 @@ impl Launcher {
         self.send("POST", "/api/tasks", &task).await;
     }
 
-    /// Updates the task progress, or closes the task when `state` is set.
     pub async fn update_task(&self, id: &str, update: &Value) {
         self.send("PATCH", &format!("/api/tasks/{id}"), update)
             .await;
     }
 
-    /// Sends a notification on behalf of this app.
     pub async fn notify(&self, title: &str, message: &str, tone: &str) {
         let notification = json!({
             "title": title,

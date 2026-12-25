@@ -1,5 +1,5 @@
-//! Cleanup items. System items mirror the fixed launcher list and every app cache becomes an item
-//! with the `cache` prefix. Risky items are never selected by default.
+//! Cleanup items, the fixed list of the launcher plus one for every app cache. Risky items are
+//! never selected by default.
 
 use crate::launcher::Launcher;
 use serde::Serialize;
@@ -28,7 +28,6 @@ fn identifier(value: &str) -> bool {
             .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
 }
 
-/// Splits a cache item into its app and cache id.
 pub fn cache_of(item: &str) -> Option<(&str, &str)> {
     let (app, id) = item.strip_prefix(CACHE)?.split_once(':')?;
     (identifier(app) && identifier(id)).then_some((app, id))
@@ -38,7 +37,6 @@ pub fn cache_item(app: &str, id: &str) -> String {
     format!("{CACHE}{app}:{id}")
 }
 
-/// Whether the id is a system item or a valid cache item.
 pub fn is_item(item: &str) -> bool {
     SYSTEM.iter().any(|(_, id, _)| *id == item) || cache_of(item).is_some()
 }
@@ -68,7 +66,6 @@ pub fn valid(items: &[String]) -> Result<(), String> {
     Ok(())
 }
 
-/// Catalog entry for the page. Caches also carry their label, app and size.
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct Entry {
@@ -105,8 +102,7 @@ pub async fn caches(launcher: &Launcher) -> Result<Vec<Cache>, String> {
     serde_json::from_value(listed).map_err(|error| error.to_string())
 }
 
-/// System items followed by the caches and trashes the launcher reports. Without the launcher only
-/// the system items are listed.
+/// Without the launcher only the system items are listed.
 pub async fn entries(launcher: &Launcher) -> Vec<Entry> {
     let mut entries: Vec<Entry> = SYSTEM
         .iter()

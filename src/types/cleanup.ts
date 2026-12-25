@@ -1,6 +1,5 @@
 export type SectionCode = 'overview' | 'cleanup' | 'schedule' | 'history';
 
-/** A system item or an app cache that a cleanup can include. */
 export interface CatalogEntry {
   id: string;
   group: string;
@@ -10,7 +9,6 @@ export interface CatalogEntry {
   bytes?: number;
 }
 
-/** Bytes an item holds in a preview or freed in a cleanup. */
 export interface ItemResult {
   id: string;
   bytes: number;
@@ -44,7 +42,6 @@ export interface CleanupRule {
   next?: number | null;
 }
 
-/** A completed cleanup. The rule is null when it was started by hand. */
 export interface Cleanup {
   id: number;
   at: number;

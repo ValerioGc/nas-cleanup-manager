@@ -37,7 +37,6 @@ const risky = computed(() =>
   props.entries.some((entry) => entry.risky && draft.value.items.includes(entry.id)),
 );
 
-/** Changes the frequency, keeping the time and clearing the fields it does not use. */
 function setFrequency(frequency: ScheduleFrequency) {
   const { time, weekday, day, month } = draft.value.schedule;
   draft.value.schedule = {

@@ -100,7 +100,6 @@ impl IntoResponse for ApiError {
 
 type Answer<T> = Result<Json<T>, ApiError>;
 
-/// Item ids sent by the page.
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 struct Items {
@@ -183,7 +182,6 @@ async fn save_selection(State(state): State<AppState>, Json(items): Json<Items>)
     Ok(Json(Items { items }))
 }
 
-/// A rule with its next run time.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 struct Listed {
@@ -259,7 +257,6 @@ async fn delete_rule(
     Ok(StatusCode::NO_CONTENT)
 }
 
-/// Starts a scheduled cleanup immediately.
 async fn run_rule(
     State(state): State<AppState>,
     Param(id): Param<String>,
@@ -280,8 +277,7 @@ async fn history(State(state): State<AppState>) -> Answer<Vec<store::Cleanup>> {
 
 type Failure = Box<dyn std::error::Error + Send + Sync>;
 
-/// Resolves the database from `NAS_DB_PATH`, then the first systemd state directory, then the
-/// development data folder.
+/// `NAS_DB_PATH`, then the first systemd state directory, then the development folder.
 fn database_path(
     configured: Option<OsString>,
     state_directory: Option<OsString>,
@@ -324,8 +320,7 @@ async fn open_database(path: &Path) -> Result<SqlitePool, Failure> {
     Ok(pool)
 }
 
-/// Resolves the UI folder from `NAS_UI_DIR`, then the packaged `dist` next to the binary, then the
-/// repository build.
+/// `NAS_UI_DIR`, then the packaged `dist` next to the binary, then the repository build.
 fn ui_dir_for(
     configured: Option<PathBuf>,
     executable: Result<PathBuf, String>,
@@ -368,7 +363,6 @@ fn socket_path(args: Vec<OsString>, configured: Option<OsString>) -> Result<Path
     Ok(path)
 }
 
-/// Serves the API and the UI on the socket until `shutdown_signal` completes.
 async fn run(
     args: Vec<OsString>,
     configured_socket: Option<OsString>,
@@ -393,7 +387,6 @@ async fn run(
         cleaner: Arc::clone(&cleaner),
     });
     println!("nas-cleanup-manager listening on {}", path.display());
-    // Start the scheduler and tell the launcher whether background work is needed.
     let scheduler = tokio::spawn(scheduler::run(Arc::clone(&cleaner)));
     tokio::spawn({
         let cleaner = Arc::clone(&cleaner);

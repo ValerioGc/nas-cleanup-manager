@@ -1,7 +1,5 @@
-//! Runs the scheduled cleanups. A single loop asks `systemd-analyze calendar` for the next run of
-//! each rule, which handles the NAS time zone and daylight saving. It sleeps until the first run
-//! for at most 15 minutes and wakes early when a rule changes. A run missed while the NAS was off
-//! or asleep is skipped, and so is one due while another cleanup is running.
+//! Runs the scheduled cleanups through `systemd-analyze calendar`, which knows the NAS time zone. A
+//! run missed while the NAS was off, or due during another cleanup, is skipped.
 
 use crate::{
     cleaner::{now_ms, Cleaner},
@@ -65,8 +63,7 @@ pub async fn next_elapse(expressions: &[String]) -> Option<i64> {
     parse_elapses(&String::from_utf8_lossy(&output.stdout))
 }
 
-/// Earliest UTC elapse in the systemd-analyze output. On a machine set to UTC only the next elapse
-/// line is printed, already in UTC.
+/// On a machine set to UTC only the next elapse line is printed, already in UTC.
 pub fn parse_elapses(text: &str) -> Option<i64> {
     text.lines()
         .filter_map(|line| {
@@ -98,7 +95,6 @@ pub fn utc_milliseconds(date: &str, time: &str) -> Option<i64> {
     Some(((days * 24 + hours) * 60 + minutes) * 60_000 + seconds * 1000)
 }
 
-/// Enabled rules with their schedule.
 async fn scheduled(cleaner: &Cleaner) -> Vec<(String, RuleSchedule)> {
     store::rules(cleaner.pool())
         .await

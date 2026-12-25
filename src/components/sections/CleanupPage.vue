@@ -82,7 +82,6 @@ async function load() {
   }
 }
 
-// Persist the selection for the next visit.
 watch(selected, (items) => {
   if (loaded) {
     saveSelection(items).catch((error_: unknown) => (error.value = reason(error_)));
