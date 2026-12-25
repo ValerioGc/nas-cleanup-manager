@@ -49,19 +49,18 @@ export const it = {
     'apt-archives': {
       name: 'Pacchetti scaricati',
       description:
-        'Copie dei pacchetti Debian scaricati durante installazioni e aggiornamenti. Non servono al funzionamento del sistema e vengono scaricate di nuovo quando necessario.',
+        'Pacchetti Debian scaricati per installazioni e aggiornamenti. Vengono scaricati di nuovo quando necessario.',
       touches: '/var/cache/apt/archives',
     },
     'apt-obsolete': {
       name: 'Pacchetti scaricati obsoleti',
       description:
-        'Pacchetti scaricati che non corrispondono più a nessuna versione disponibile nelle sorgenti di Debian e non possono essere riutilizzati.',
+        'Pacchetti scaricati non più disponibili nelle sorgenti di Debian e non riutilizzabili.',
       touches: '/var/cache/apt/archives',
     },
     'apt-orphans': {
       name: 'Pacchetti orfani',
-      description:
-        'Pacchetti installati automaticamente come dipendenze di altri pacchetti già rimossi. Nessun pacchetto installato li richiede più.',
+      description: 'Dipendenze installate automaticamente e non più richieste da alcun pacchetto.',
       touches: 'Pacchetti Debian installati',
     },
     'apt-configs': {
@@ -73,13 +72,12 @@ export const it = {
     'old-kernels': {
       name: 'Kernel vecchi',
       description:
-        'Versioni del kernel Linux meno recenti di quella in uso e della precedente. Restano installati il kernel in uso, il precedente e quelli più recenti.',
+        'Kernel Linux meno recenti di quello in uso e del precedente, che restano installati insieme a quelli più nuovi.',
       touches: '/boot e /usr/lib/modules',
     },
     'rotated-logs': {
       name: 'Log ruotati',
-      description:
-        'Copie archiviate dei log di sistema, create a ogni rotazione e spesso compresse. I log in uso restano invariati.',
+      description: 'Copie archiviate dei log di sistema. I log in uso restano invariati.',
       touches: '/var/log',
     },
     journal: {
@@ -97,13 +95,13 @@ export const it = {
     'nas-backups': {
       name: 'Copie degli aggiornamenti',
       description:
-        'Copie di sicurezza create prima di ogni aggiornamento del NAS. La copia più recente resta sempre, per consentire il ritorno alla versione precedente.',
+        'Copie di sicurezza create prima di ogni aggiornamento del NAS. La più recente viene sempre conservata per il ripristino della versione precedente.',
       touches: '/var/lib/nas-os/backups',
     },
     'nas-leftovers': {
       name: 'Residui degli aggiornamenti',
       description:
-        'Pacchetti di aggiornamento scaricati e versioni di app lasciati da un aggiornamento non completato, più vecchi di un giorno.',
+        'Pacchetti e versioni delle app lasciati da aggiornamenti non completati, più vecchi di un giorno.',
       touches: '/var/lib/nas-os',
     },
   },
@@ -111,18 +109,18 @@ export const it = {
   riskyTitle: 'Attenzione',
   riskyNotes: {
     'apt-orphans':
-      'Non più richiesti dal sistema, ma possono servire a programmi installati manualmente. L’anteprima mostra l’elenco completo prima della rimozione.',
+      'Potrebbero servire a programmi installati manualmente. L’anteprima mostra l’elenco completo prima della rimozione.',
     'apt-configs':
-      'Reinstallando uno di questi pacchetti si riparte dalla configurazione predefinita.',
+      'Una nuova installazione di questi pacchetti parte dalla configurazione predefinita.',
     'old-kernels':
-      'Senza un kernel di riserva, un aggiornamento difettoso può impedire l’avvio. Il kernel precedente resta comunque installato.',
+      'Con meno kernel di riserva, un aggiornamento difettoso può impedire l’avvio. Il kernel precedente resta installato.',
   } as Record<string, string>,
-  trashDescription: 'Elementi nel cestino di {app}. Dopo lo svuotamento non sono più recuperabili.',
+  trashDescription: 'Elementi nel cestino di {app}.',
   trashRiskyNote:
-    'Gli elementi nel cestino sono ancora ripristinabili. Lo svuotamento li elimina definitivamente.',
-  cacheDescription: 'Dati temporanei di {app}, ricreati automaticamente dall’app quando servono.',
+    'Gli elementi sono ancora ripristinabili. Lo svuotamento li elimina definitivamente.',
+  cacheDescription: 'Dati temporanei di {app}, ricreati automaticamente quando necessario.',
   cleanup: {
-    intro: 'Selezione delle voci da pulire. L’anteprima calcola lo spazio senza eliminare nulla.',
+    intro: 'L’anteprima calcola lo spazio liberabile senza eliminare nulla.',
     tree: 'Voci da pulire',
     expand: 'Apri {name}',
     collapse: 'Chiudi {name}',
@@ -147,11 +145,9 @@ export const it = {
   },
   schedule: {
     intro:
-      'Le pulizie pianificate vengono eseguite all’orario del NAS anche con l’app chiusa. Un orario mancato con il NAS spento viene saltato.',
+      'Le pulizie pianificate seguono l’orario del NAS e vengono eseguite anche con l’app chiusa. Quelle previste a NAS spento vengono saltate.',
     add: 'Aggiungi pulizia',
     empty: 'Nessuna pulizia pianificata',
-    emptyNote:
-      'Le pulizie pianificate vengono eseguite in automatico agli orari scelti. Il pulsante Aggiungi pulizia ne crea una nuova.',
     name: 'Nome',
     enabled: 'Attiva',
     when: 'Quando',
@@ -191,8 +187,8 @@ export const it = {
   history: {
     empty: 'Nessuna pulizia eseguita',
     emptyNote:
-      'Le pulizie completate, manuali e pianificate, compaiono qui con lo spazio liberato da ogni voce.',
-    manual: 'A mano',
+      'Le pulizie completate, manuali e pianificate, vengono elencate qui con lo spazio liberato.',
+    manual: 'Manuale',
     freed: 'Liberati {size}',
     failed: 'Non pulita ({reason})',
   },
@@ -202,7 +198,6 @@ export const it = {
     journalMb: 'Dimensione massima del journal (MiB)',
     journalHint: 'Dimensione a cui viene ridotto il journal di sistema.',
     notify: 'Notifica a fine pulizia',
-    notifyHint:
-      'Al termine di ogni pulizia, anche pianificata, mostra una notifica con lo spazio liberato.',
+    notifyHint: 'Mostra lo spazio liberato al termine di ogni pulizia, anche pianificata.',
   },
 };

@@ -26,7 +26,7 @@ it('lists the cleanups with what each item freed or why it was not cleaned', asy
   expect(scheduled).toContain('File temporanei');
   expect(scheduled).toContain('Non pulita (journalctl failed)');
   const manual = wrapper.get('[data-testid="history_1"]').text();
-  expect(manual).toContain('A mano');
+  expect(manual).toContain('Manuale');
   expect(manual).toContain('cache:gone:x');
 });
 

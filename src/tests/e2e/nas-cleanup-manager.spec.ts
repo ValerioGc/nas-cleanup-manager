@@ -34,7 +34,7 @@ test('a cleanup is previewed, confirmed and kept in the history', async ({ page 
   await expect(page.getByTestId('item_old-kernels')).toBeChecked();
 
   await page.getByTestId('section_history').click();
-  await expect(page.getByText('A mano').first()).toBeVisible();
+  await expect(page.getByText('Manuale').first()).toBeVisible();
   await expect(page.getByText('Kernel vecchi').first()).toBeVisible();
 });
 

@@ -51,19 +51,18 @@ export const en: typeof it = {
     'apt-archives': {
       name: 'Downloaded packages',
       description:
-        'Copies of the Debian packages downloaded during installations and upgrades. The system does not need them and they are downloaded again when needed.',
+        'Debian packages downloaded for installations and upgrades. They are downloaded again when needed.',
       touches: '/var/cache/apt/archives',
     },
     'apt-obsolete': {
       name: 'Outdated downloaded packages',
       description:
-        'Downloaded packages that match no version available in the Debian sources any more and cannot be reused.',
+        'Downloaded packages no longer available in the Debian sources and not reusable.',
       touches: '/var/cache/apt/archives',
     },
     'apt-orphans': {
       name: 'Orphan packages',
-      description:
-        'Packages installed automatically as dependencies of packages already removed. No installed package requires them any more.',
+      description: 'Dependencies installed automatically and no longer required by any package.',
       touches: 'Installed Debian packages',
     },
     'apt-configs': {
@@ -75,13 +74,12 @@ export const en: typeof it = {
     'old-kernels': {
       name: 'Old kernels',
       description:
-        'Linux kernel versions older than the running one and the previous one. The running kernel, the previous one and the newer ones stay installed.',
+        'Linux kernels older than the running one and the previous one, which stay installed together with the newer ones.',
       touches: '/boot and /usr/lib/modules',
     },
     'rotated-logs': {
       name: 'Rotated logs',
-      description:
-        'Archived copies of the system logs, made at each rotation and often compressed. The logs in use stay unchanged.',
+      description: 'Archived copies of the system logs. The logs in use stay unchanged.',
       touches: '/var/log',
     },
     journal: {
@@ -99,13 +97,13 @@ export const en: typeof it = {
     'nas-backups': {
       name: 'Update backups',
       description:
-        'Backup copies made before each update of the NAS. The most recent copy always stays, to allow a return to the previous version.',
+        'Backup copies made before each update of the NAS. The most recent one is always kept to restore the previous version.',
       touches: '/var/lib/nas-os/backups',
     },
     'nas-leftovers': {
       name: 'Update leftovers',
       description:
-        'Downloaded update packages and app versions left by an update that did not finish, older than one day.',
+        'Packages and app versions left by updates that did not finish, older than one day.',
       touches: '/var/lib/nas-os',
     },
   },
@@ -113,19 +111,16 @@ export const en: typeof it = {
   riskyTitle: 'Warning',
   riskyNotes: {
     'apt-orphans':
-      'No longer required by the system, but programs installed by hand may use them. The preview shows the full list before the removal.',
-    'apt-configs':
-      'Reinstalling one of these packages starts again from its default configuration.',
+      'Programs installed manually may need them. The preview shows the full list before the removal.',
+    'apt-configs': 'A new installation of these packages starts from the default configuration.',
     'old-kernels':
-      'Without a spare kernel, a faulty update can stop the boot. The previous kernel stays installed in any case.',
+      'With fewer spare kernels, a faulty update can prevent the boot. The previous kernel stays installed.',
   },
-  trashDescription: 'Items in the trash of {app}. Once emptied they cannot be recovered.',
-  trashRiskyNote:
-    'The items in the trash can still be restored. Emptying it deletes them permanently.',
-  cacheDescription: 'Temporary data of {app}, rebuilt automatically by the app when needed.',
+  trashDescription: 'Items in the trash of {app}.',
+  trashRiskyNote: 'The items can still be restored. Emptying the trash deletes them permanently.',
+  cacheDescription: 'Temporary data of {app}, rebuilt automatically when needed.',
   cleanup: {
-    intro:
-      'Selection of the items to clean. The preview measures the space without deleting anything.',
+    intro: 'The preview measures the space that can be freed without deleting anything.',
     tree: 'Items to clean',
     expand: 'Open {name}',
     collapse: 'Close {name}',
@@ -150,11 +145,9 @@ export const en: typeof it = {
   },
   schedule: {
     intro:
-      'Scheduled cleanups run at the time of the NAS, even with the app closed. A time missed while the NAS was off is skipped.',
+      'Scheduled cleanups follow the time of the NAS and run even with the app closed. Those due while the NAS is off are skipped.',
     add: 'Add cleanup',
     empty: 'No scheduled cleanup',
-    emptyNote:
-      'Scheduled cleanups run automatically at the chosen times. The Add cleanup button creates a new one.',
     name: 'Name',
     enabled: 'On',
     when: 'When',
@@ -193,19 +186,17 @@ export const en: typeof it = {
   },
   history: {
     empty: 'No cleanup done',
-    emptyNote:
-      'Completed cleanups, manual and scheduled, show here with the space freed by each item.',
-    manual: 'By hand',
+    emptyNote: 'Completed cleanups, manual and scheduled, are listed here with the freed space.',
+    manual: 'Manual',
     freed: '{size} freed',
     failed: 'Not cleaned ({reason})',
   },
   settingsModal: {
     temporaryDays: 'Age of temporary files (days)',
     temporaryDaysHint: 'Only temporary files older than this value are removed.',
-    journalMb: 'Largest journal size (MiB)',
+    journalMb: 'Maximum journal size (MiB)',
     journalHint: 'Size the system journal is shrunk to.',
     notify: 'Notify at the end of a cleanup',
-    notifyHint:
-      'Shows a notification with the space freed at the end of every cleanup, scheduled ones included.',
+    notifyHint: 'Shows the freed space at the end of every cleanup, scheduled ones included.',
   },
 };

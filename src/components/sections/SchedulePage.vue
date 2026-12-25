@@ -119,7 +119,6 @@ onMounted(load);
       v-else-if="!rules.length"
       class="nas_empty_framed"
       :title="t.schedule.empty"
-      :description="t.schedule.emptyNote"
       data-testid="rules_empty"
     >
       <template #icon>

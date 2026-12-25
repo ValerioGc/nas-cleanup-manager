@@ -23,13 +23,13 @@ it('names and describes the items, the caches by their own name', () => {
   expect(itemDescription(t, temporary!, settings(), 'it')).toContain('7 giorni');
   expect(itemDescription(t, journal!, settings(), 'it')).toContain('500,0 MB');
   expect(itemDescription(t, cache!, settings(), 'it')).toBe(
-    'Dati temporanei di nas-file-manager, ricreati automaticamente dall’app quando servono.',
+    'Dati temporanei di nas-file-manager, ricreati automaticamente quando necessario.',
   );
   expect(itemTouches(t, archives!)).toBe('/var/cache/apt/archives');
   expect(itemTouches(t, cache!)).toBe('nas-file-manager');
   expect(itemTouches(t, { id: 'x', group: 'caches', risky: false })).toBe('');
   expect(itemDescription(t, { id: 'x', group: 'caches', risky: false }, settings(), 'it')).toBe(
-    'Dati temporanei di , ricreati automaticamente dall’app quando servono.',
+    'Dati temporanei di , ricreati automaticamente quando necessario.',
   );
   const trash = catalog().at(-1)!;
   expect(itemDescription(t, trash, settings(), 'it')).toContain(
