@@ -2,6 +2,15 @@
 
 All notable changes to nas-cleanup-manager are documented in this file.
 
+## [0.9.7]
+
+### Changed
+
+- Drop the deprecated config loader of vite.
+- Trim the comments.
+- Simplify the texts and messages.
+- Leave Sonar out of the release versions.
+
 ## [0.9.6]
 
 ### Changed
