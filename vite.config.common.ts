@@ -113,7 +113,7 @@ export function frontendConfig(
                       // System disk part classes built at runtime.
                       /^disk_part_/,
                     ],
-                    greedy: [/data-theme/],
+                    greedy: [/data-theme/, /data-nas-glass/],
                   },
                   defaultExtractor: (content) =>
                     content

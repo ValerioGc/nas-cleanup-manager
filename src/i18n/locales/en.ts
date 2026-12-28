@@ -1,6 +1,7 @@
 import type { it } from './it';
 
 export const en: typeof it = {
+  nasUnreachable: 'The NAS does not answer. Check that it is on and connected to the network.',
   sectionsLabel: 'Cleanup sections',
   sections: {
     overview: 'Overview',

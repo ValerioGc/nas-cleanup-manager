@@ -7,10 +7,11 @@ import type {
   Progress,
   Settings,
 } from '@/types/cleanup';
+import { reach } from '@/services/reach';
 
 /** Sends a request to the app backend and throws the error message it returns. */
 async function call<T>(path: string, init?: { method: string; body?: unknown }): Promise<T> {
-  const response = await fetch(`api/${path}`, {
+  const response = await reach(`api/${path}`, {
     method: init?.method ?? 'GET',
     headers: init?.body === undefined ? undefined : { 'Content-Type': 'application/json' },
     body: init?.body === undefined ? undefined : JSON.stringify(init.body),
