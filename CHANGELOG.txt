@@ -2,6 +2,12 @@
 
 All notable changes to nas-cleanup-manager are documented in this file.
 
+## [0.9.9]
+
+### Added
+
+- Add NAS unreachable messages and improve fetch handling.
+
 ## [0.9.8]
 
 ### Changed
